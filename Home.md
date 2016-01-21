@@ -66,23 +66,8 @@ The Output Files of SDEAP
 SDEAP will create a filtered_pred.txt file to summarize all differentially expressed (DE) features of the predicted DTE genes. Suppose that there are n RNA-Seq samples in the input data. The filtered_pred.txt file contains 2n+4 columns. The first column shows the predicted alternative splicing events. The second column shows the differential expressed features (in SG format) in the alternative splicing events. The following 2n columns represent the n estimated expression levels of the DE features in the samples and the n indices of clusters from the Dirichlet mixture model, respectively. The p-values are in the second last column and FDR values in the last column.
  
 EX:
-<alternative splicing events>
-< DE features>
-<FPKM in samples >
-<cluster indices>
-<p-values>
-<FDR>
-RGS6.8
-N:S:0,J:S_72$74:0,N:72$74:0
-1.3 1.5 0.9 . . . 0
-1 1 1 1. . . 0 0 0
-0.00012
-0.045
-RGS6.9
-N:72$74:0,J:72$74_78$79:0,N: 78$79:0
-1.3 1.5 0.9 . . .1.5
-1 1 1 1. . . 1 1 1
-0.9999
-0.9999
+<alternative splicing events> < DE features> <FPKM in samples > <cluster indices> <p-values> <FDR>
+RGS6.8 N:S:0,J:S_72$74:0,N:72$74:0 1.3 1.5 0.9  ... 0 1 1 1 1 ... 0 0 0 0.00012 0.045
+RGS6.9 N:72$74:0,J:72$74_78$79:0,N: 78$79:0 1.3 1.5 0.9...1.5  1 1 1 1...1 1 1 0.9999 0.9999
  
  

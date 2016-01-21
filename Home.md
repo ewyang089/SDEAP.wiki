@@ -27,6 +27,7 @@ The last installation can be easily done by following the following steps:
  
 After extract the tar.gz file, users can find two subdirectories EXPR and MERGE. Please go into the two directories and execute
  
+
   $ make clean
   $ make
  
@@ -37,12 +38,19 @@ To use SDEAP to conduct differential transcript expression (DTE) analysis on pop
  
 1.     Converting RNA-Seq samples to expression features for individual genes (EXPR). In the software package of SDEAP, a utility called EXPR takes the (known or predicted) gene models of the reference genome and the mapped RNA-Seq reads as the input and generates the splice graphs for all genes as the output. It accepts annotated gene models in GTF format and read alignments in the popular BED format. Note that the input data of SDEAP can be splice graphs provided by users directly as long as they are represented in the SG file format. Please use EXPR_SG to extract expression features from the given splice graphs. The reads mapped to every gene should be save as an individual BED file and the BED files of each RNA-Seq sample should be kept in a separate directory. The name of the BED files for every gene should be the same in the directories. For example, the BED file of the gene ABCD3 should be ABCD3 as well. The annotation of every gene should also be saved as an individual GTF file whose name is the name of the gene. The users of EXPR also need to provide a list of the total numbers of reads in every RNA-Seq samples in millions (saved in a txt file, one line for one library as given in ms_sdeap_lib.txt for an example), a list of the read length in the input RNA-Seq samples (as in MS_len.txt), and a list of genes to be predicted (also saved in a txt file, one line for one gene as in ms_glist.txt) to EXPR. To run EXPR, a command file (e.g., CMD.txt) which specifies the paths to the input, output, and the required lists should be given. Because the extraction of expression features is time-consuming, we highly recommend users to run EXPR in parallel. The total number of computational threads is specified by proc_num in the command file. Then, SDEAP can be invoked by the following command:                                                                
 
+
 $./EXPR <the index of threads> <a command file>
 
+
+
 An example of this command (runs in 4 threads) is:
+
 $./ EXPR  0  CMD.txt
+
 $./ EXPR  1  CMD.txt
+
 $./ EXPR  2  CMD.txt
+
 $./ EXPR  3  CMD.txt
  
 After running EXPR (or EXPR_SG), for every gene, there is a profile of the expression features created to summarize the expression features of the gene among the given RNA-Seq samples in the output directory which is specified in the input command file.

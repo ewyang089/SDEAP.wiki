@@ -9,12 +9,18 @@ SDEAP 0.1 http://www.cs.ucr.edu/~yyang027/sdeap_0.1.tar.gz
 From Github:
 git clone https://github.com/ewyang089/SDEAP.git
  
+
 Installation
+
 This software was developed on Linux and has been tested with g++ 4.4.5. The steps to install it consist of:
+
 1.      Install scikit-learn (http://scikit-learn.org/stable/).
    SDEAP has been tested with scikit-learn-0.16.1.
+
 2.      Install R.
+
 3.      Install SDEAP.
+
 The last installation can be easily done by following the following steps:
  
   $ tar zfxv <the tar ball just downloaded, e.g., sdeap_0.2.tar.gz>

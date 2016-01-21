@@ -23,12 +23,12 @@ This software was developed on Linux and has been tested with g++ 4.4.5. The ste
 
 The last installation can be easily done by following the following steps:
  
-  $ tar zfxv <the tar ball just downloaded, e.g., sdeap_0.2.tar.gz>
+  $ tar zfxv sdeap_0.*.tar.gz
  
 After extract the tar.gz file, users can find two subdirectories EXPR and MERGE. Please go into the two directories and execute
  
-
   $ make clean
+
   $ make
  
 After this, a binary executable files EXPR and MERGE will be created in the directory EXPR and MERGE respectively. The instructions for using SDEAP are given bellow.

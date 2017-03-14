@@ -30,8 +30,7 @@ This software was developed on Linux and it has been tested with g++ 4.4.5. To i
 Afterwards, the `EXPR` and `MERGE` binary executable files will be created in the `EXPR` and `MERGE` directories, respectively.
   
 #Usage
-
-To use SDEAP to conduct differential transcript expression (DTE) analysis on population RNA-Seq data, the user needs to (1) convert the input RNA-Seq samples to expression features and then (2) run predict differential expressed genes using the expression features of each individual gene.
+![Fig.1 The observed and expected CV2 values over mean values](http://www.cs.ucr.edu/~yyang027/reg.png)
  
 ## Convert RNA-Seq samples to expression features for individual genes (`EXPR`)
 

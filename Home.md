@@ -10,21 +10,24 @@ Although several methods have been introduced recently for performing such diffe
  
 # Installation
 
-This software was developed on Linux and it has been tested with g++ 4.4.5, python 2.7.10 and R 3.2.3 To install it, perform the following steps:
+This software was developed on Linux and it has been tested with g++ 4.4.5, python 2.7.10 and R 3.2.3. To install it, perform the following steps:
 
 1. Install scikit-learn (http://scikit-learn.org/stable/).
+
    SDEAP has been tested with scikit-learn-0.18.
 
 2. Install the following R packages.
+
    ggplot2
-   made4
+ 
+  made4
 
 3. Download SDEAP 0.99
     * From Github: `git clone https://github.com/ewyang089/SDEAP.git`
 
 # Usage
 
-SDEAP is a differential transcript/gene expression analysis tools which identify informative expression features across the given samples. The expression feature can be read counts (the numbers of reads mapped to genes/exons), or the FPKMs of full-length/partial transcripts as described in the paper. To use SDEAP to conduct differential transcript expression (DTE) analysis on population RNA-Seq data, the user needs to (1) convert the input RNA-Seq samples to a table of normalized expression features, where every row represents an expression feature and every column is the expression profile of a sample, and then (2) run the pipeline of SDEAP on the input table for differential expressed features. In the input table, the ids of samples are given in the first row and the name of the expression features are listed in the first column. Every column (other than the first one) is the expression profile of samples and every row (other than the first one) represents the normalized numbers of reads mapped to a gene among all the samples. An example of the input table “normalized_mtx.txt” from single-cell Drop-Seq experiments is provided with the source codes. In the following tutorial, we will go through each step using this example file and demonstrate how we identify cell types using the predicted results by SDEAP. 
+SDEAP is a differential transcript/gene expression analysis tools which identify informative expression features across the given samples. The expression feature can be read counts (the numbers of reads mapped to genes/exons), or the FPKMs of full-length/partial transcripts as described in the paper. To use SDEAP to conduct differential transcript expression (DTE) analysis on population RNA-Seq data, the user needs to (1) convert the input RNA-Seq samples to a table of normalized expression features, where every row represents an expression feature and every column is the expression profile of a sample, and then (2) run the pipeline of SDEAP on the input table for differential expressed features. In the input table, the ids of samples are given in the first row and the name of the expression features are listed in the first column. Every column (other than the first one) is the expression profile of samples and every row (other than the first one) represents the normalized numbers of reads mapped to a gene among all the samples. An example of the input table “normalized_mtx.txt” from single-cell Drop-Seq experiments is provided with the source codes. In the following tutorial, we will go through each step using this example file and demonstrate how we identify cell types using the predicted results by SDEAP. (You may want to copy the example input file to the same directory of the source codes.) 
 
 ## 1.	Selecting informative expression features:
 

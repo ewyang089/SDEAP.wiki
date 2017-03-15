@@ -73,7 +73,7 @@ Rscript	ANOVA.r	 <informative_features> <cluster_labels> <min_FDR>
 
 <informative_features> = the selected expression features from the Step 1.
 
-<cluster_labels> = the cluster indices of the instances generated in the Step 2.
+<cluster_labels> = the cluster indices of the instances generated from the Step 2.
 
 <min_FDR> = the minimum of the FDR values 
 

@@ -32,7 +32,7 @@ SDEAP is a differential transcript/gene expression analysis tools which identify
 
 In this step, informative features (rows) in the input table are selected by the regression model as explained in our paper. There are two user-defined parameters. The first is the minimal fold-change rate of the observed CV2 value over the expected CV2 and the second is the minimal mean value of an informative feature. The input file is the given table of expression features and users must specify the name of the output file which contains the informative features. At the same time, the result of the regression based on the input instances of expression features are illustrated in an output PDF file, Rplot.pdf, as in Fig.1, where every data point is an expression feature, the X-axis is the log2(mean) values, the y-axis is the observed CV2 values, and the red regression line shows the expected CV2 values.
 
-$Rscript  IF.r  <input_file> <output_file> <fold_chage_CV2> <mean>
+$Rscript  IF.r  <input_file> <output_file> <fold_chage_CV2> <min_mean>
 
 <input_file> = the name of the input file 
 
@@ -40,7 +40,7 @@ $Rscript  IF.r  <input_file> <output_file> <fold_chage_CV2> <mean>
 
 <fold_chage_CV2> = the cut-off value of the CV2 fold-change ratio
 
-<mean> = the minimum of the mean values to be considered as an informative feature
+<min_mean> = the minimum of the mean values to be considered as an informative feature
 
 Ex:
 

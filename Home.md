@@ -43,6 +43,7 @@ $Rscript  IF.r  <input_file> <output_file> <fold_chage_CV2> <mean>
 <mean> = the minimum of the mean values to be considered as an informative feature
 
 Ex:
+
  $Rscript  IF.r  normalized_mtx.txt  if.txt  2  0.5
 
 
@@ -59,7 +60,8 @@ $ Python DPMM_new.py <informative_features>
 <informative_features> = the file name of the informative features
 
 EX:
-Python DPMM_new.py ifs.txt
+
+$Python DPMM_new.py ifs.txt
 
 In this case, the cluster labels will be generated in the output file, “ifs.txt.cluster”, in the same directory of the input file.
 
@@ -76,6 +78,7 @@ Rscript	ANOVA.r	 <informative_features> <cluster_labels> <min_FDR>
 <min_FDR> = the minimum of the FDR values 
 
 Ex: 
+
 $Rscript ANOVA.r if.txt if.txt.cluster 0.1
 
 ## 4.	(optional ) Hierarchical clustering of samples and informative feature:
@@ -84,6 +87,11 @@ After the DE analysis by SDEAP, we provide the script to bi-cluster and visualiz
 
 Rscript  heatmap.r  <dge_heatmap>
    <dge_heatmap> = the filtered informative feature from the Step 3.
+
+Ex:
+
+Rscript  heatmap.r if.txt.heatmap
+
 
 A heatmap and the dendrograms of hierarchical clustering on samples and expression features are presented in an output PDF file (Rplot.pdf). In our example, the cell types of samples are clearly identified as show in the Fig. 2. 
 

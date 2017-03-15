@@ -56,9 +56,9 @@ Ex:
 
 ## 2.	Clustering by the Dirichlet infinite mixture model
 
-The instances of each informative feature are clustered by the Dirichlet infinite mixture model (DPMM_new.py) as illustrated in the paper. The input file is the selected informative features in the last step and the output file are the cluster labels for each instance. All instances with the same cluster label are in the same cluster. The python script is run by the following command line.
+The instances of each informative feature are clustered by the Dirichlet infinite mixture model (DPMM_new.py) as illustrated in the paper. The input file is the informative features from the last step and the output file are the cluster labels for each instance. All instances with the same cluster label are in the same cluster. The python script (DPMM_new.py) is run by the following command line.
 
-$ Python DPMM_new.py <informative_features> ifs.txt
+$ Python DPMM_new.py <informative_features>
 
 <informative_features> = the file name of the informative features
 
@@ -66,3 +66,26 @@ EX:
 Python DPMM_new.py ifs.txt
 
 In this case, the cluster labels will be generated in the output file, “ifs.txt.cluster”, in the same directory of the input file.
+
+## 3.	Testing for the significance of difference between clusters of instance by the ANOVA tests
+
+Based on the clustering results, the significance of difference between the clusters is measured statistically by the ANOVA test (ANOVA.r). In this step, there are two input files, <informative_features> and <cluster_labels>. At the same time, the minimum value of false discovery rates (FDRs) is required as a user-defined parameter to filter out every informative feature with no significant difference between its clusters of instances. There are two output files by the R script. The first output file, <informative_features>+”.heatmap”, contains the filtered informative features by the user-defined cut-off value of FDRs. This output file can be further used as the input file of the following hierarchical clustering to visualize the biological conditions of samples (please see the Step 4). The other output file is <informative_features>+”.pvalues” which shows the p-values and the FDR values (in the last two columns) with all the instances of all the informative features.
+ 
+Rscript	ANOVA.r	 <informative_features> <cluster_labels> <min_FDR>
+<informative_features> = the selected expression features from the Step 1.
+<cluster_labels> = the cluster indices of the instances generated in the Step 2.
+<min_FDR> = the minimum of the FDR values 
+Ex: 
+
+4.	(optional ) Hierarchical clustering of samples and informative feature:
+After the DE analysis by SDEAP, we provide the script to bi-cluster and visualize the expression profiles of samples. To use the script, the R library Made4 is required to be installed.
+(http://www.bioconductor.org/packages//2.7/bioc/html/made4.html). The usage of the script is as follows. 
+
+Rscript  heatmap.r  <dge_heatmap>
+   <dge_heatmap> = the filtered informative feature from the Step 3.
+
+A heatmap and the dendrograms of hierarchical clustering on samples and expression features are presented in an output PDF file (Rplot.pdf). In our example, the cell types of samples are clearly identified as show in the Fig. 2. 
+
+![](http://www.cs.ucr.edu/~yyang027/heatmap.png)
+
+Fig. 2 The heatmap and dendrograms of the input samples  

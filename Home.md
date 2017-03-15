@@ -72,12 +72,17 @@ In this case, the cluster labels will be generated in the output file, “ifs.tx
 Based on the clustering results, the significance of difference between the clusters is measured statistically by the ANOVA test (ANOVA.r). In this step, there are two input files, <informative_features> and <cluster_labels>. At the same time, the minimum value of false discovery rates (FDRs) is required as a user-defined parameter to filter out every informative feature with no significant difference between its clusters of instances. There are two output files by the R script. The first output file, <informative_features>+”.heatmap”, contains the filtered informative features by the user-defined cut-off value of FDRs. This output file can be further used as the input file of the following hierarchical clustering to visualize the biological conditions of samples (please see the Step 4). The other output file is <informative_features>+”.pvalues” which shows the p-values and the FDR values (in the last two columns) with all the instances of all the informative features.
  
 Rscript	ANOVA.r	 <informative_features> <cluster_labels> <min_FDR>
-<informative_features> = the selected expression features from the Step 1.
-<cluster_labels> = the cluster indices of the instances generated in the Step 2.
-<min_FDR> = the minimum of the FDR values 
-Ex: 
 
-4.	(optional ) Hierarchical clustering of samples and informative feature:
+<informative_features> = the selected expression features from the Step 1.
+
+<cluster_labels> = the cluster indices of the instances generated in the Step 2.
+
+<min_FDR> = the minimum of the FDR values 
+
+Ex: 
+$Rscript ANOVA.r if.txt if.txt.cluster 0.1
+
+## 4.	(optional ) Hierarchical clustering of samples and informative feature:
 After the DE analysis by SDEAP, we provide the script to bi-cluster and visualize the expression profiles of samples. To use the script, the R library Made4 is required to be installed.
 (http://www.bioconductor.org/packages//2.7/bioc/html/made4.html). The usage of the script is as follows. 
 

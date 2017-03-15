@@ -81,7 +81,7 @@ Ex:
 
 $Rscript ANOVA.r if.txt if.txt.cluster 0.1
 
-## 4.	(optional ) Hierarchical clustering of samples and informative feature:
+## 4.	(optional ) Hierarchical clustering of samples and informative features:
 Here, we provide the script to bi-cluster and visualize the expression profiles of samples. To use the script, the R library Made4 is required to be installed.
 (http://www.bioconductor.org/packages//2.7/bioc/html/made4.html). The usage of the script is as follows. 
 

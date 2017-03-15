@@ -19,8 +19,8 @@ This software was developed on Linux and it has been tested with g++ 4.4.5, pyth
 2. Install the following R packages.
 
    ggplot2
- 
-  made4
+
+   made4
 
 3. Download SDEAP 0.99
     * From Github: `git clone https://github.com/ewyang089/SDEAP.git`
